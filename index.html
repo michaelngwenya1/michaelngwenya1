@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+  EDIT ZONE 1 — Page title (shows in browser tab)
+  Change "Michael Ngwenya" to your name if needed
+============================================================ -->
+<title>Michael Ngwenya — Creative Director & Video Producer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #111010; --ink-mid: #3a3836; --ink-light: #7a7672;
+    --cream: #f5f2ed; --warm: #e8e3db; --accent: #c8a96e;
+    --accent-dark: #a0813d; --white: #ffffff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(245,242,237,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .nav-logo { font-family: var(--serif); font-size: 1rem; letter-spacing: 0.05em; color: var(--ink); text-decoration: none; font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); font-weight: 500; margin-bottom: 1.5rem; }
+  .hero-name { font-family: var(--serif); font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 1.05; color: var(--ink); margin-bottom: 1rem; }
+  .hero-name em { font-style: italic; color: var(--accent-dark); }
+  .hero-title { font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-light); font-weight: 500; margin-bottom: 2rem; }
+  .hero-bio { max-width: 420px; font-size: 1rem; color: var(--ink-mid); line-height: 1.8; margin-bottom: 3rem; }
+  .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; padding: 0.85rem 2.2rem; background: var(--ink); color: var(--white); font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; text-decoration: none; border: 2px solid var(--ink); transition: all 0.25s; }
+  .btn-primary:hover { background: transparent; color: var(--ink); }
+  .btn-secondary { display: inline-block; padding: 0.85rem 2.2rem; background: transparent; color: var(--ink); font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; text-decoration: none; border: 2px solid var(--ink); transition: all 0.25s; }
+  .btn-secondary:hover { background: var(--ink); color: var(--white); }
+  .hero-right { background: var(--ink); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .hero-placeholder { text-align: center; color: rgba(255,255,255,0.25); }
+  .hero-placeholder .big-initial { font-family: var(--serif); font-size: 20rem; line-height: 1; color: rgba(200,169,110,0.15); user-select: none; position: absolute; bottom: -3rem; right: -2rem; }
+  .hero-placeholder .photo-hint { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); position: relative; z-index: 2; }
+  .hero-placeholder .photo-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; display: block; }
+  .hero-stats { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); display: flex; gap: 3rem; z-index: 2; }
+  .stat { text-align: center; }
+  .stat-num { font-family: var(--serif); font-size: 2rem; color: var(--accent); font-weight: 400; }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+  section { padding: 7rem 4rem; }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dark); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--ink); margin-bottom: 1rem; }
+  .divider { width: 3rem; height: 2px; background: var(--accent); margin: 1.5rem 0 2.5rem; }
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; max-width: 1100px; }
+  .about-text p { font-size: 1rem; color: var(--ink-mid); margin-bottom: 1rem; line-height: 1.85; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .skill-item { padding: 0.9rem 0; border-bottom: 1px solid var(--warm); font-size: 0.85rem; color: var(--ink-mid); display: flex; align-items: center; gap: 0.6rem; }
+  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .tools-row { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .section-divider { width: 100%; height: 1px; background: rgba(0,0,0,0.08); margin: 1.8rem 0 0.8rem; }
+  .tool-tag { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.9rem; border: 1px solid var(--warm); color: var(--ink-light); font-weight: 500; }
+  #work { background: var(--cream); }
+  .work-intro { max-width: 600px; margin-bottom: 4rem; }
+  .work-intro p { font-size: 1rem; color: var(--ink-mid); }
+
+  /* SHOWREEL */
+  .showreel-wrap { position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 4rem; background: var(--ink); }
+  .showreel-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  .showreel-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .showreel-placeholder p { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .play-icon { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(200,169,110,0.4); display: flex; align-items: center; justify-content: center; }
+  .play-icon::after { content: ''; border-left: 20px solid rgba(200,169,110,0.5); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 4px; }
+
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .work-card { background: var(--ink); aspect-ratio: 4/3; position: relative; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .tools-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .work-card-bg { position: absolute; inset: 0; background: linear-gradient(135deg,#1a1a1a 0%,#2d2a26 50%,#1a1a1a 100%); transition: transform 0.5s ease; }
+  .work-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75; transition: transform 0.5s ease, opacity 0.3s; }
+  .work-card:hover .work-card-bg { transform: scale(1.04); }
+  .work-card:hover .work-card-img { transform: scale(1.04); opacity: 0.5; }
+  .work-card-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background 0.3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; pointer-events: none; }
+  .work-card:hover .work-card-overlay { background: rgba(0,0,0,0.55); }
+  .work-card-label { display: none; }
+  .work-card-num,
+  .work-placeholder-icon { pointer-events: none; }
+  .video-thumb { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .video-thumb .work-card-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.95; display: block; }
+  .video-play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 62px; height: 62px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.95); font-size: 1.5rem; z-index: 2; opacity: 0.95; transition: transform 0.25s ease, opacity 0.25s ease; }
+  .video-thumb:hover .video-play-button { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+  .work-card:hover .work-card-label { display: block; }
+  .work-cat { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.3rem; }
+  .work-name { font-family: var(--serif); font-size: 1.1rem; color: var(--white); line-height: 1.3; }
+  .work-placeholder-icon { font-size: 2.5rem; opacity: 0.12; position: relative; z-index: 1; pointer-events: none; }
+  .work-card-num { position: absolute; top: 1rem; left: 1.2rem; font-family: var(--serif); font-size: 0.75rem; color: rgba(200,169,110,0.5); font-style: italic; }
+  .portfolio-note { margin-top: 3rem; padding: 2rem 2.5rem; border: 1px solid var(--warm); background: var(--white); max-width: 700px; }
+  .portfolio-note p { font-size: 0.9rem; color: var(--ink-mid); }
+  .portfolio-note a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  #experience { background: var(--ink); }
+  #experience .section-label { color: var(--accent); }
+  #experience .section-title { color: var(--white); }
+  #experience .divider { background: var(--accent); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; max-width: 1100px; }
+  .exp-item { padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: grid; grid-template-columns: 220px 1fr; gap: 3rem; }
+  .exp-dates { font-size: 0.78rem; letter-spacing: 0.1em; color: rgba(200,169,110,0.7); font-weight: 500; padding-top: 0.3rem; }
+  .exp-company { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.2rem; }
+  .exp-role { font-family: var(--serif); font-size: 1.3rem; color: var(--white); margin-bottom: 0.8rem; }
+  .exp-desc { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.8; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .exp-tag { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.7rem; border: 1px solid rgba(200,169,110,0.3); color: rgba(200,169,110,0.6); }
+  #contact { background: var(--cream); text-align: center; }
+  .contact-inner { max-width: 650px; margin: 0 auto; }
+  .contact-inner .section-title { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .contact-inner p { font-size: 1rem; color: var(--ink-mid); margin-bottom: 3rem; line-height: 1.8; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 4rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mid); text-decoration: none; font-weight: 500; padding: 0.6rem 1.2rem; border: 1px solid var(--warm); transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--ink); color: var(--ink); }
+  .location-note { font-size: 0.8rem; color: var(--ink-light); letter-spacing: 0.08em; }
+  footer { background: var(--ink); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+  footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; }
+  .footer-logo { font-family: var(--serif); font-size: 1rem; color: rgba(255,255,255,0.4); }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.5rem; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 1.5rem 3rem; } .hero-right { min-height: 60vw; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+  @media (max-width: 580px) {
+    .work-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <!-- ============================================================
+    EDIT ZONE 2 — Your name in the top-left corner of the nav bar
+  ============================================================ -->
+  <a href="#" class="nav-logo">Michael Ngwenya</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+  HERO SECTION
+============================================================ -->
+<section id="hero">
+  <div class="hero-left">
+
+    <!-- EDIT ZONE 3 — Location line (top small text) -->
+    <p class="hero-eyebrow fade-up">Kempton Park, South Africa &nbsp;·&nbsp; Available for Remote Work</p>
+
+    <!-- EDIT ZONE 4 — Your name, large -->
+    <h1 class="hero-name fade-up" style="transition-delay:0.1s">
+      Michael<br><em>Ngwenya</em>
+    </h1>
+
+    <!-- EDIT ZONE 5 — Your job title line -->
+    <p class="hero-title fade-up" style="transition-delay:0.2s">Creative Director &nbsp;·&nbsp; Video Producer &nbsp;·&nbsp; Web &amp; E-Commerce Builder</p>
+
+    <!-- EDIT ZONE 6 — Short one-sentence bio -->
+    <p class="hero-bio fade-up" style="transition-delay:0.3s">
+      10+ years turning ideas into brands that work — from campaign films and visual identity to fully built websites and e-commerce stores that sell.
+    </p>
+
+    <div class="cta-group fade-up" style="transition-delay:0.4s">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+    EDIT ZONE 7 — YOUR PROFILE PHOTO
+    HOW TO ADD YOUR PHOTO:
+    1. Put your photo file in the SAME folder as this index.html
+    2. Name it: photo.jpg  (or photo.png)
+    3. Delete the entire block that says "NO PHOTO YET"
+    4. Uncomment the <img> line below by removing the <!-- and -->
+ 
+  <div class="hero-right">
+    <!-- STEP: When you have a photo, delete the placeholder div below
+         and remove the comment marks from the img tag -->
+
+    <<img src="photo.jpg" alt="Michael Ngwenya" class="hero-photo">
+
+    
+
+    <!-- EDIT ZONE 8 — Stats at the bottom of the photo panel -->
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Videos Produced</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  ABOUT SECTION
+============================================================ -->
+<section id="about">
+  <div class="about-grid fade-up">
+    <div class="about-text">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Craft. Story.<br>Clarity.</h2>
+      <div class="divider"></div>
+
+      <!-- EDIT ZONE 9 — Your about paragraphs. Edit the text between <p> and </p> -->
+      <p>I'm a Creative Director and Digital Producer based in Kempton Park, South Africa. For over a decade I've led creative teams, managed full production pipelines, and built complete brand ecosystems — from concept to screen to storefront — for startups, lifestyle brands, churches, and SMEs.</p>
+      <p>My work spans video production and campaign films, brand identity systems, and weekly livestreamed productions, alongside designing and building 10+ websites and e-commerce stores on platforms like WordPress, Shopify, and Wix. I don't just create the visuals — I build the platform that sells them.</p>
+      <p>I'm comfortable as the sole creative and technical lead or working within a larger team, and I work fully remotely.</p>
+    </div>
+
+    <div>
+      <p class="section-label" style="margin-bottom:1.5rem;">Core Competencies</p>
+      <!-- EDIT ZONE 11 — Skills list. Each skill is one <div> block -->
+      <div class="skills-grid">
+        <div class="skill-item"><span class="skill-dot"></span>Creative Direction</div>
+        <div class="skill-item"><span class="skill-dot"></span>Video Production</div>
+        <div class="skill-item"><span class="skill-dot"></span>Web Design & Build</div>
+        <div class="skill-item"><span class="skill-dot"></span>E-Commerce (Shopify)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Brand Identity</div>
+        <div class="skill-item"><span class="skill-dot"></span>Post-Production</div>
+        <div class="skill-item"><span class="skill-dot"></span>Content Strategy</div>
+        <div class="skill-item"><span class="skill-dot"></span>Graphic Design</div>
+        <div class="skill-item"><span class="skill-dot"></span>Social Media</div>
+        <div class="skill-item"><span class="skill-dot"></span>Photography</div>
+        <div class="skill-item"><span class="skill-dot"></span>Colour Grading</div>
+        <div class="skill-item"><span class="skill-dot"></span>Motion Graphics</div>
+        <div class="skill-item"><span class="skill-dot"></span>Team Leadership</div>
+        <div class="skill-item"><span class="skill-dot"></span>Script Writing</div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="tools-row" style="margin-top: 2rem;">
+        <span class="tool-tag">Premiere Pro</span>
+        <span class="tool-tag">After Effects</span>
+        <span class="tool-tag">Photoshop</span>
+        <span class="tool-tag">Illustrator</span>
+        <span class="tool-tag">Lightroom</span>
+        <span class="tool-tag">Canva</span>
+        <span class="tool-tag">Sony / Canon</span>
+        <span class="tool-tag">Frame.io</span>
+        <span class="tool-tag">WordPress</span>
+        <span class="tool-tag">Shopify</span>
+        <span class="tool-tag">Wix</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  WORK / PORTFOLIO SECTION
+============================================================ -->
+<section id="work">
+  <div class="work-intro fade-up">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Projects &amp;<br>Campaigns</h2>
+    <div class="divider"></div>
+    <p>A selection of brand, video, and design work produced across industries.</p>
+  </div>
+
+  <!-- ============================================================
+    EDIT ZONE 12 — YOUR SHOWREEL VIDEO
+    HOW TO ADD YOUR YOUTUBE SHOWREEL:
+    1. Upload your showreel to YouTube
+    2. Open the video on YouTube
+    3. Click Share → Embed
+    4. Copy only the VIDEO ID from the URL — it looks like: dQw4w9WgXcQ
+       (the part after "watch?v=" or "youtu.be/")
+    5. Replace YOUR_YOUTUBE_VIDEO_ID below with that ID
+
+    EXAMPLE — if your YouTube link is:
+      https://www.youtube.com/watch?v=dQw4w9WgXcQ
+    Then YOUR_YOUTUBE_VIDEO_ID = dQw4w9WgXcQ
+
+    When you have the ID, delete the placeholder block and
+    uncomment the iframe block below.
+  ============================================================ -->
+
+  <!-- SHOWREEL — clickable YouTube thumbnail -->
+  <div class="showreel-wrap fade-up">
+    <a class="video-thumb" href="https://youtu.be/hClMXyTtFJY" target="_blank" rel="noopener noreferrer" aria-label="Open showreel on YouTube">
+      <img class="work-card-img"
+           src="https://img.youtube.com/vi/hClMXyTtFJY/maxresdefault.jpg"
+           srcset="https://img.youtube.com/vi/hClMXyTtFJY/maxresdefault.jpg 1280w, https://img.youtube.com/vi/hClMXyTtFJY/hqdefault.jpg 480w"
+           sizes="(max-width: 900px) 100vw, 1200px"
+           loading="lazy"
+           alt="Showreel thumbnail">
+      <span class="video-play-button">▶</span>
+    </a>
+  </div>
+
+  <!-- YOUR SHOWREEL EMBED — remove the comment marks below when ready:
+
+  <div class="showreel-wrap fade-up">
+    <iframe
+      src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID?rel=0&modestbranding=1"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  -->
+
+  <!-- ============================================================
+    EDIT ZONE 13 — PORTFOLIO IMAGE CARDS
+    HOW TO ADD YOUR PROJECT IMAGES:
+    1. Save your project screenshot/thumbnail as a .jpg file
+    2. Name it something simple: project1.jpg, project2.jpg etc.
+    3. Put it in the SAME folder as index.html
+    4. In each card below, find the line that says:
+         <div class="work-card-bg"></div>
+       And ADD this line directly after it:
+         <img src="project1.jpg" alt="Project name" class="work-card-img">
+    5. Change the category text and project name in each card
+  ============================================================ -->
+
+  <div class="work-grid fade-up">
+
+    <!-- CARD 1 — change category, title, and add your image -->
+    <div class="work-card">
+      <img src="project1.jpg" alt="Programs I'm proficient in" class="work-card-img">
+      <span class="work-card-num">01</span>
+      <div class="work-card-overlay">
+        <div class="work-card-label">
+          <p class="work-cat">Programs</p>
+          <p class="work-name">I'm proficient in</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="work-card">
+      <img src="project2.jpg" alt="Fashion Brand Story" class="work-card-img">
+      <span class="work-card-num">02</span>
+      <div class="work-card-overlay">
+        <div class="work-card-label">
+          <p class="work-cat">Video Production</p>
+          <p class="work-name">Fashion Brand Story</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="work-card">
+      <img src="project3.jpg" alt="Lifestyle Content" class="work-card-img">
+      <span class="work-card-num">03</span>
+      <div class="work-card-overlay">
+        <div class="work-card-label">
+          <p class="work-cat">Social Media</p>
+          <p class="work-name">Lifestyle Content Series</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="work-card">
+      <img src="project4.jpg" alt="Church Media" class="work-card-img">
+      <span class="work-card-num">04</span>
+      <div class="work-card-overlay">
+        <div class="work-card-label">
+          <p class="work-cat">Website Design &amp; Build</p>
+          <p class="work-name">E-Commerce Stores</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="work-card">
+      <img src="project5.jpg" alt="Product Label" class="work-card-img">
+      <span class="work-card-num">05</span>
+      <div class="work-card-overlay">
+        <div class="work-card-label">
+          <p class="work-cat">Graphic Design</p>
+          <p class="work-name">Product Label Design</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="work-card">
+      <div class="work-card-bg"></div>
+      <a class="video-thumb" href="https://youtu.be/p_ZVkt3O3z4" target="_blank" rel="noopener noreferrer" aria-label="Open Channel Campaign Video on YouTube">
+        <img class="work-card-img" src="https://img.youtube.com/vi/p_ZVkt3O3z4/hqdefault.jpg" alt="Channel Campaign Video thumbnail">
+        <span class="video-play-button">▶</span>
+      </a>
+      <span class="work-card-num">06</span>
+      <div class="work-card-overlay">
+        <div class="work-card-label">
+          <p class="work-cat">YouTube Content</p>
+          <p class="work-name">Channel Campaign Video</p>
+        </div>
+      </div>
+      <span class="work-placeholder-icon">🎥</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+  EXPERIENCE SECTION
+  EDIT ZONE 15 — Job titles, company names, dates, descriptions
+============================================================ -->
+<section id="experience">
+  <div class="fade-up">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Where I've Worked</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="exp-list fade-up">
+
+    <!-- JOB 1 -->
+    <div class="exp-item">
+      <div class="exp-dates">2015 – Present</div>   <!-- EDIT: dates -->
+      <div>
+        <p class="exp-company">Nodoli Media</p>      <!-- EDIT: company -->
+        <p class="exp-role">Creative Director & Digital Producer</p> <!-- EDIT: role -->
+        <p class="exp-desc">
+          Joined as Creative Director and Digital Producer, acting as lead creative and technical resource for a mixed portfolio of repeat and one-off clients across South Africa. Work spans two core disciplines: video/brand production, and web & e-commerce development.
+        </p>
+        <p class="exp-desc" style="margin-top:0.9rem;"><strong style="color:rgba(255,255,255,0.75);font-weight:500;">Video & Creative Direction</strong><br>
+          Directed and edited 200+ videos across 15+ client campaigns in beauty, fashion, and lifestyle. Designed brand identities, product labels, and social media content that drove up to 60% audience growth for clients. Managed client relationships, project timelines, and creative direction remotely from brief to delivery.
+        </p>
+        <p class="exp-desc" style="margin-top:0.9rem;"><strong style="color:rgba(255,255,255,0.75);font-weight:500;">Web Design & E-Commerce Development</strong><br>
+          Designed and built 10+ websites and online stores on WordPress, Shopify, and Wix, including e-commerce stores for cosmetics brands, music and instrument retailers, and corporate websites for construction companies. Handled the full build process — site structure, product catalogues, payment integration, and launch — delivering working stores, not just design files.
+        </p>
+        <div class="exp-tags">
+          <!-- EDIT: add or remove tags as needed -->
+          <span class="exp-tag">Brand Strategy</span>
+          <span class="exp-tag">Video Production</span>
+          <span class="exp-tag">Web Design & Build</span>
+          <span class="exp-tag">E-Commerce (Shopify)</span>
+          <span class="exp-tag">WordPress</span>
+          <span class="exp-tag">Remote Work</span>
+          <span class="exp-tag">Client Management</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOB 2 -->
+    <div class="exp-item">
+      <div class="exp-dates">Jun – Dec 2017</div>
+      <div>
+        <p class="exp-company">ACSI</p>
+        <p class="exp-role">Events Administrative Co-ordinator</p>
+        <p class="exp-desc">Managed marketing budgets, co-ordinated training events, and prepared all promotional materials. Role ended through company restructuring (Section 189) — not performance-related.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Event Co-ordination</span>
+          <span class="exp-tag">Marketing Budgets</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOB 3 -->
+    <div class="exp-item">
+      <div class="exp-dates">2011 – Feb 2017</div>
+      <div>
+        <p class="exp-company">Christ Ambassadors Church</p>
+        <p class="exp-role">Creative Director & Media Lead</p>
+        <p class="exp-desc">Directed the full media department — video, graphic design, and photography — for a 6-year run. Produced weekly livestreams, video announcements, and all church media for Sunday services and special events. Trained and led a creative team of 6+ covering television broadcast, social media, visuals, and live service production. Developed visual identity systems and branding for church events that increased both attendance and online engagement.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Team Leadership</span>
+          <span class="exp-tag">Live Production</span>
+          <span class="exp-tag">Brand Identity</span>
+          <span class="exp-tag">Livestreaming</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+  CONTACT SECTION
+  EDIT ZONE 16 — Your contact details
+============================================================ -->
+<section id="contact">
+  <div class="contact-inner fade-up">
+    <p class="section-label">Let's Work Together</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="divider" style="margin: 1.5rem auto 2rem;"></div>
+    <p>Available for remote freelance and full-time creative roles. Whether you need a video producer, creative director, or brand designer — let's talk.</p>
+    <div class="contact-links">
+      <!-- EDIT: replace email address in both the href and the visible text -->
+      <a href="mailto:michael.ngwenya01@gmail.com" class="contact-link"><span>✉</span> Email Me</a>
+      <!-- EDIT: replace phone number — keep the +27 format in href, display however you like -->
+      <a href="tel:+27846512094" class="contact-link"><span>📞</span> 084 651 2094</a>
+      <!-- EDIT: replace with your actual LinkedIn URL once you've cleaned it up -->
+      <a href="https://linkedin.com/in/michael-ngwenya-2667b8b1" target="_blank" class="contact-link"><span>🔗</span> LinkedIn</a>
+    </div>
+    <!-- EDIT: your location and availability note -->
+    <p class="location-note">📍 Kempton Park, South Africa &nbsp;·&nbsp; Open to remote work globally</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <!-- EDIT ZONE 17 — Footer name and copyright line -->
+  <span class="footer-logo">Michael Ngwenya</span>
+  <p>© 2026 · Creative Director · Video Producer · Digital Designer</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  window.addEventListener('load', () => {
+    document.querySelectorAll('#hero .fade-up').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 120);
+    });
+  });
+
+</script>
+</body>
+</html>
